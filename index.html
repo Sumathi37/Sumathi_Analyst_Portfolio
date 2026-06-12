@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumathi K — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1419;
+    --panel:#1A2129;
+    --panel-2:#222B35;
+    --line:#2C3640;
+    --text:#E8EAED;
+    --muted:#8B96A3;
+    --teal:#5EEAD4;
+    --amber:#F5A623;
+    --teal-dim:#1D9E75;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Space Grotesk',sans-serif;
+    line-height:1.6;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:var(--teal);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+
+  /* HERO */
+  header.hero{
+    padding:80px 0 60px;
+    border-bottom:1px solid var(--line);
+  }
+  .prompt-line{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--teal-dim);
+    font-size:13px;
+    margin-bottom:18px;
+    letter-spacing:0.5px;
+  }
+  .prompt-line .cursor{
+    display:inline-block;
+    width:8px; height:14px;
+    background:var(--teal);
+    margin-left:4px;
+    animation:blink 1s steps(1) infinite;
+    vertical-align:middle;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  h1.name{
+    font-size:48px;
+    font-weight:700;
+    letter-spacing:-1px;
+    margin-bottom:8px;
+  }
+  .role{
+    font-size:18px;
+    color:var(--muted);
+    margin-bottom:28px;
+  }
+  .role .pipe{color:var(--teal);}
+  .summary{
+    max-width:640px;
+    color:#C7CDD4;
+    font-size:15px;
+    margin-bottom:28px;
+  }
+  .contact-row{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .contact-row a{color:var(--text);}
+  .contact-row span i{color:var(--teal);margin-right:6px;}
+
+  /* SECTION HEADINGS */
+  section{padding:56px 0;border-bottom:1px solid var(--line);}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:32px;
+  }
+  .section-head .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--teal-dim);
+    border:1px solid var(--teal-dim);
+    border-radius:4px;
+    padding:2px 8px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+  }
+  .section-head h2{
+    font-size:26px;
+    font-weight:700;
+  }
+
+  /* SKILLS */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+  }
+  .skill-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:18px 20px;
+  }
+  .skill-card .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--amber);
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:10px;
+  }
+  .skill-card .items{
+    color:#C7CDD4;
+    font-size:14px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .chip{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    color:var(--teal);
+    padding:3px 8px;
+    border-radius:4px;
+  }
+
+  /* PROJECTS - query card */
+  .project{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    margin-bottom:24px;
+    overflow:hidden;
+  }
+  .project-head{
+    padding:14px 20px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .project-head .ptitle{
+    font-size:18px;
+    font-weight:500;
+  }
+  .project-head .plink{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+  }
+  .query-block{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--muted);
+    padding:16px 20px;
+    background:var(--panel-2);
+    border-bottom:1px solid var(--line);
+    overflow-x:auto;
+    white-space:pre;
+  }
+  .query-block .kw{color:var(--teal);}
+  .query-block .str{color:var(--amber);}
+  .query-block .com{color:#5C6773;}
+  .result-block{
+    padding:18px 20px;
+  }
+  .result-block .desc{
+    color:#C7CDD4;
+    font-size:14px;
+    margin-bottom:16px;
+  }
+  .kpi-row{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .kpi{
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:10px 16px;
+    min-width:120px;
+  }
+  .kpi .num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:20px;
+    font-weight:700;
+    color:var(--teal);
+  }
+  .kpi .lbl{
+    font-size:11px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    margin-top:2px;
+  }
+  .stack-row{
+    margin-top:14px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+
+  /* TIMELINE - training/education */
+  .timeline-item{
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:20px;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .timeline-item:last-child{border-bottom:none;}
+  .timeline-item .period{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--amber);
+  }
+  .timeline-item .what h3{
+    font-size:16px;
+    font-weight:500;
+    margin-bottom:4px;
+  }
+  .timeline-item .what .org{
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:6px;
+  }
+  .timeline-item .what p{
+    font-size:14px;
+    color:#C7CDD4;
+  }
+
+  /* CERTS */
+  .cert-list{
+    list-style:none;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+  .cert-list li{
+    font-size:14px;
+    color:#C7CDD4;
+    padding:10px 14px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    border-left:3px solid var(--teal-dim);
+  }
+
+  footer{
+    padding:40px 0 60px;
+    text-align:center;
+    color:var(--muted);
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+  }
+  footer a{color:var(--teal);}
+
+  @media (max-width:640px){
+    h1.name{font-size:34px;}
+    .skills-grid{grid-template-columns:1fr;}
+    .cert-list{grid-template-columns:1fr;}
+    .timeline-item{grid-template-columns:1fr;gap:6px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="prompt-line">SELECT name, role FROM analysts WHERE focus = 'insight'<span class="cursor"></span></div>
+    <h1 class="name">Sumathi K</h1>
+    <div class="role">Data Analyst <span class="pipe">|</span> Business Intelligence <span class="pipe">|</span> Python <span class="pipe">|</span> SQL <span class="pipe">|</span> Power BI <span class="pipe">|</span> ETL</div>
+    <p class="summary">
+      Data analyst with hands-on experience building end-to-end ETL pipelines, interactive Power BI dashboards,
+      and turning raw datasets into actionable business recommendations. Comfortable with Python (Pandas, NumPy),
+      advanced SQL (CTEs, window functions, stored procedures), and Power BI DAX modelling. Seeking an entry-level
+      data analyst or business analyst role.
+    </p>
+    <div class="contact-row">
+      <span><i class="ti ti-phone"></i>+91 7094989007</span>
+      <span><i class="ti ti-mail"></i><a href="mailto:sumathikrishnamoorthi13@gmail.com">sumathikrishnamoorthi13@gmail.com</a></span>
+      <span><i class="ti ti-map-pin"></i>Tamil Nadu, India</span>
+      <span><i class="ti ti-brand-linkedin"></i><a href="https://linkedin.com/in/sumathi-k" target="_blank">linkedin.com/in/sumathi-k</a></span>
+      <span><i class="ti ti-brand-github"></i><a href="https://github.com/Sumathi37" target="_blank">github.com/Sumathi37</a></span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="tag">01</span><h2>Technical skills</h2></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="label">Programming</div>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">DAX</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="label">Python libraries</div>
+        <div class="chips">
+          <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="label">SQL skills</div>
+        <div class="chips">
+          <span class="chip">Joins</span><span class="chip">Subqueries</span><span class="chip">Window functions</span><span class="chip">CTEs</span><span class="chip">Stored procedures</span><span class="chip">Aggregations</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="label">BI & visualisation</div>
+        <div class="chips">
+          <span class="chip">Power BI</span><span class="chip">Power Query</span><span class="chip">DAX measures</span><span class="chip">Star schema</span><span class="chip">KPI dashboards</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="label">Data engineering</div>
+        <div class="chips">
+          <span class="chip">ETL pipelines</span><span class="chip">SQLite</span><span class="chip">Feature engineering</span><span class="chip">EDA</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="label">Other tools</div>
+        <div class="chips">
+          <span class="chip">Excel</span><span class="chip">Pivot tables</span><span class="chip">XLOOKUP</span><span class="chip">Statistical analysis</span><span class="chip">Data wrangling</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="tag">02</span><h2>Projects</h2></div>
+
+    <!-- Project 1 -->
+    <div class="project">
+      <div class="project-head">
+        <span class="ptitle">Tech layoffs 2025–26: end-to-end data pipeline and analysis</span>
+        <span class="plink"><a href="https://github.com/Sumathi37/tech-layoffs-pipeline-2025" target="_blank"><i class="ti ti-external-link"></i> github.com/Sumathi37/tech-layoffs-pipeline-2025</a></span>
+      </div>
+      <div class="query-block"><span class="com">-- impact level feature, engineered with Pandas conditional logic</span>
+<span class="kw">SELECT</span> country, industry, impact_level
+<span class="kw">FROM</span> layoffs
+<span class="kw">WHERE</span> year <span class="kw">BETWEEN</span> <span class="str">'2025'</span> <span class="kw">AND</span> <span class="str">'2026'</span>;</div>
+      <div class="result-block">
+        <div class="desc">
+          Built an automated ETL pipeline to ingest, clean, and load 154,000+ global tech layoff records into a
+          SQLite database, removing all manual data preparation. Ran six advanced SQL queries covering industry
+          trends, AI-driven layoffs, and country-level breakdowns. Delivered an interactive Power BI dashboard
+          with 8 visuals and 4 KPI cards using DAX calculated columns.
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="num">154K+</div><div class="lbl">records processed</div></div>
+          <div class="kpi"><div class="num">79%</div><div class="lbl">layoffs from USA</div></div>
+          <div class="kpi"><div class="num">8</div><div class="lbl">dashboard visuals</div></div>
+          <div class="kpi"><div class="num">Semicon.</div><div class="lbl">hardest-hit sector</div></div>
+        </div>
+        <div class="stack-row">
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">SQLite</span><span class="chip">Power BI</span><span class="chip">DAX</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project">
+      <div class="project-head">
+        <span class="ptitle">Pharmaceutical sales analysis</span>
+        <span class="plink"><a href="https://github.com/Sumathi37/pharma-sales-analysis" target="_blank"><i class="ti ti-external-link"></i> github.com/Sumathi37/pharma-sales-analysis</a></span>
+      </div>
+      <div class="query-block"><span class="com">-- profit feature flags loss-making SKUs</span>
+<span class="kw">SELECT</span> sku, region, profit
+<span class="kw">FROM</span> sales
+<span class="kw">ORDER BY</span> profit <span class="kw">ASC</span>
+<span class="kw">LIMIT</span> 20;</div>
+      <div class="result-block">
+        <div class="desc">
+          Conducted end-to-end EDA on a pharmaceutical wholesale and retail dataset, engineering a profit feature
+          to identify loss-making SKUs and quantify margin leakage. Applied Pareto analysis and produced a
+          region-level sales rep performance report with data-backed margin recommendations.
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="num">~80%</div><div class="lbl">revenue from top 20% customers</div></div>
+          <div class="kpi"><div class="num">EDA</div><div class="lbl">full dataset exploration</div></div>
+          <div class="kpi"><div class="num">Region</div><div class="lbl">level rep performance</div></div>
+        </div>
+        <div class="stack-row">
+          <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span><span class="chip">EDA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project">
+      <div class="project-head">
+        <span class="ptitle">Blinkit sales and operations analytics dashboard</span>
+      </div>
+      <div class="query-block"><span class="com">-- DAX measures for growth and fulfilment</span>
+<span class="kw">Revenue Growth %</span> = DIVIDE([Revenue] - [Prior Revenue], [Prior Revenue])
+<span class="kw">Fulfilment %</span>  = DIVIDE([Orders Fulfilled], [Orders Placed])</div>
+      <div class="result-block">
+        <div class="desc">
+          Designed an interactive Power BI dashboard tracking real-time sales KPIs, fulfilment rates, and regional
+          trends. Automated multi-source Excel ingestion via Power Query with star-schema modelling, cutting
+          weekly manual reporting effort by roughly 30 percent.
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="num">~30%</div><div class="lbl">less manual reporting</div></div>
+          <div class="kpi"><div class="num">Star</div><div class="lbl">schema model</div></div>
+          <div class="kpi"><div class="num">Live</div><div class="lbl">sales & fulfilment KPIs</div></div>
+        </div>
+        <div class="stack-row">
+          <span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Excel</span><span class="chip">SQL</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="tag">03</span><h2>Training & professional development</h2></div>
+    <div class="timeline-item">
+      <div class="period">1 month</div>
+      <div class="what">
+        <h3>Data Analytics Trainee</h3>
+        <div class="org">Infosys ICT Academy</div>
+        <p>Hands-on training in SQL, Excel, Power BI, and Python; produced BI reports and KPI dashboards on real-world datasets, assessed by Infosys trainers.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="period">6 months</div>
+      <div class="what">
+        <h3>Professional Data Analytics Program</h3>
+        <div class="org">Pyspiders, Bangalore</div>
+        <p>Completed 4 end-to-end analytics projects covering data cleaning, feature engineering, KPI development, and ETL pipeline design across SQL, Python, Power BI, and Excel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="tag">04</span><h2>Education</h2></div>
+    <div class="timeline-item">
+      <div class="period">2021 – 2025</div>
+      <div class="what">
+        <h3>B.E., Computer Science and Engineering</h3>
+        <div class="org">Arunai Engineering College, Tamil Nadu</div>
+        <p>CGPA: 8.5 / 10</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="period">2020 – 2021</div>
+      <div class="what">
+        <h3>Higher Secondary Certificate (HSC)</h3>
+        <div class="org">Gandhinagar Matric Higher Secondary School</div>
+        <p>90%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:none;">
+  <div class="wrap">
+    <div class="section-head"><span class="tag">05</span><h2>Certifications</h2></div>
+    <ul class="cert-list">
+      <li>Professional Data Analytics — Pyspiders</li>
+      <li>Data Analytics and Visualisation Job Simulation — Accenture (Forage)</li>
+      <li>Data Analytics — Infosys ICT Academy</li>
+      <li>SQL Developer Certification — Infosys Springboard</li>
+      <li>TCS iON Career Edge — Young Professional</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    -- end of result set --<br>
+    <a href="mailto:sumathikrishnamoorthi13@gmail.com">sumathikrishnamoorthi13@gmail.com</a> · +91 7094989007
+  </div>
+</footer>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/iconfont/tabler-icons.min.css">
+
+</body>
+</html>
